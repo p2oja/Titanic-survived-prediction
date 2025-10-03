@@ -1,0 +1,54 @@
+# importing the data set
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+#data collection and processing
+
+#load the data from csv file to pandas dataframe
+titanic_data = pd.read_csv('/content/train.csv')
+
+#pring the first 5 row of the datafreame
+titanic_data.head()
+
+#number of row and colums
+titanic_data.shape
+
+#getting some information about the data
+titanic_data.info()
+
+#cheak the numberof missing value in each colume
+titanic_data.isnull().sum()
+
+#handling the missing value
+
+#remove the cabin colume
+titanic_data = titanic_data.drop(colume ='cabin',axis=1)
+
+#replacing the missing value in 'age'colume with mean value
+titanic_data['Age'].filling(titanic_data['age'].mean(),inplace=True)
+
+#loading the mode value of "imturjed"colume
+print(titanic_data['Embarked'].mode())
+
+print(titanic_data['Embarked'].mode()[0])
+
+#cheak the number of missing value in each coloume
+titanic_data['Embarked'].fillna(titanic_data['Embarked'].mode()[0], inplace= True)
+
+#check the number of missing value in each colume
+titanic_data.isnull().sum()
+
+#getting some statistiacl measures about the data
+titanic_data.describe()
+#findingthe number of pepole survived and not survived
+titanic_data['Survived'].value_counts()
+
+#coverting categoriacal columes
+
+titanic_data.replace({'Sex':{'male':0 , 'female':1},'Enbarked':{'S':0 ,'C':1 ,'Q':2}} ,inplace= True)
